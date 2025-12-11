@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Kalkulator Volume Bangun Ruang</title>
+</head>
+<body>
+
+    <h1>Hitung Volume Bangun Ruang</h1>
+    <p>Pilih bangun ruang yang ingin dihitung volumenya:</p>
+
+    <button onclick="hitungBalok()">Hitung Volume Balok</button><br><br>
+    <button onclick="hitungTabung()">Hitung Volume Tabung</button><br><br>
+    <button onclick="hitungBola()">Hitung Volume Bola</button><br><br>
+    <button onclick="hitungPrismaSegitiga()">Hitung Volume Prisma Segitiga</button><br><br>
+    <button onclick="hitungKerucut()">Hitung Volume Kerucut</button>
+
+    <script type="text/javascript">
+        const PI = 3.14; // Konstanta untuk nilai π
+
+        function hitungBalok() {
+            let panjang = parseFloat(prompt("Masukkan Panjang Balok:"));
+            let lebar = parseFloat(prompt("Masukkan Lebar Balok:"));
+            let tinggi = parseFloat(prompt("Masukkan Tinggi Balok:"));
+
+            if (isNaN(panjang) || isNaN(lebar) || isNaN(tinggi)) {
+                alert("Input tidak valid. Harap masukkan angka.");
+                return;
+            }
+
+            let volume = panjang * lebar * tinggi;
+            alert("Volume Balok:\nPanjang = " + panjang + "\nLebar = " + lebar + "\nTinggi = " + tinggi + "\nHasil Volume = " + volume);
+        }
+
+        function hitungTabung() {
+            let jejari = parseFloat(prompt("Masukkan Jejari (Jari-jari) Tabung:"));
+            let tinggi = parseFloat(prompt("Masukkan Tinggi Tabung:"));
+
+            if (isNaN(jejari) || isNaN(tinggi)) {
+                alert("Input tidak valid. Harap masukkan angka.");
+                return;
+            }
+
+            let volume = PI * jejari * jejari * tinggi;
+            alert("Volume Tabung:\nJejari = " + jejari + "\nTinggi = " + tinggi + "\nHasil Volume = " + volume);
+        }
+
+        function hitungBola() {
+            let jejari = parseFloat(prompt("Masukkan Jejari (Jari-jari) Bola:"));
+
+            if (isNaN(jejari)) {
+                alert("Input tidak valid. Harap masukkan angka.");
+                return;
+            }
+            
+            let volume = (4 / 3) * PI * jejari * jejari * jejari;
+            alert("Volume Bola:\nJejari = " + jejari + "\nHasil Volume = " + volume);
+        }
+
+        function hitungPrismaSegitiga() {
+            let tAlas = parseFloat(prompt("Masukkan Tinggi Alas Segitiga:"));
+            let pAlas = parseFloat(prompt("Masukkan Panjang Alas Segitiga:"));
+            let tPrisma = parseFloat(prompt("Masukkan Tinggi Prisma:"));
+
+            if (isNaN(tAlas) || isNaN(pAlas) || isNaN(tPrisma)) {
+                alert("Input tidak valid. Harap masukkan angka.");
+                return;
+            }
+
+            let volume = 0.5 * tAlas * pAlas * tPrisma;
+            alert("Volume Prisma Segitiga:\nTinggi Alas = " + tAlas + "\nPanjang Alas = " + pAlas + "\nTinggi Prisma = " + tPrisma + "\nHasil Volume = " + volume);
+        }
+
+        function hitungKerucut() {
+            let jejariAlas = parseFloat(prompt("Masukkan Jejari (Jari-jari) Alas Kerucut:"));
+            let tinggiKerucut = parseFloat(prompt("Masukkan Tinggi Kerucut:"));
+
+            if (isNaN(jejariAlas) || isNaN(tinggiKerucut)) {
+                alert("Input tidak valid. Harap masukkan angka.");
+                return;
+            }
+
+            let volume = (1 / 3) * PI * jejariAlas * jejariAlas * tinggiKerucut;
+            alert("Volume Kerucut:\nJejari Alas = " + jejariAlas + "\nTinggi Kerucut = " + tinggiKerucut + "\nHasil Volume = " + volume);
+        }
+    </script>
+
+</body>
+</html>
